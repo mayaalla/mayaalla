@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Basics / Framer reference.
+ * Palette and 10px corners come from the saved HTML. Layout and type sizes
+ * are estimated from the screenshots, which appear to use browser zoom.
+ * Outfit files are locally hosted copies of the reference assets.
+ */
+@font-face {
+    font-family: "Outfit";
+    src: url("/fonts/outfit-400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Outfit";
+    src: url("/fonts/outfit-500.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Outfit";
+    src: url("/fonts/outfit-700.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: "Outfit", var(--font-geist-sans, Arial), sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-subtle-foreground: var(--subtle-foreground);
+    --color-outline: var(--outline);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: var(--radius);
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.25rem;
+    --radius-4xl: 1.5rem;
+    --radius-pill: 9999px;
+
+    --shadow-card: var(--elevation-card);
+    --shadow-icon: var(--elevation-icon);
+    --shadow-preview: var(--elevation-preview);
+
+    --container-portfolio: 50rem;
+    --spacing-card: 1.875rem;
+    --spacing-section: 5rem;
+    --spacing-page: clamp(3rem, 8vw, 6.25rem);
+
+    --text-caption: 0.75rem;
+    --text-caption--line-height: 1.5;
+    --text-body: 0.875rem;
+    --text-body--line-height: 1.65;
+    --text-lead: 1.125rem;
+    --text-lead--line-height: 1.65;
+    --text-title: 1.125rem;
+    --text-title--line-height: 1.4;
+    --text-title--font-weight: 500;
+    --text-hero: 1.5rem;
+    --text-hero--line-height: 1.3;
+    --text-hero--letter-spacing: -0.025em;
+    --text-hero--font-weight: 500;
+}
+
+:root {
+    color-scheme: light;
+
+    --background: #f9f9f9;
+    --foreground: #000000;
+    --card: #ffffff;
+    --card-foreground: #000000;
+    --popover: #ffffff;
+    --popover-foreground: #000000;
+    --primary: #000000;
+    --primary-foreground: #ffffff;
+    --secondary: #eeeeee;
+    --secondary-foreground: #000000;
+    --muted: #eeeeee;
+    /* Slightly darker than the reference's 50% black for readable small copy. */
+    --muted-foreground: #737373;
+    --subtle-foreground: #666666;
+    --accent: #ebebeb;
+    --accent-foreground: #000000;
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: #ffffff;
+    --border: #eeeeee;
+    --input: #c4c4c4;
+    --outline: #8a8a8a;
+    --ring: #737373;
+    --chart-1: #000000;
+    --chart-2: #525252;
+    --chart-3: #737373;
+    --chart-4: #a3a3a3;
+    --chart-5: #c4c4c4;
+    --radius: 0.625rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #000000;
+    --sidebar-primary: #000000;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ebebeb;
+    --sidebar-accent-foreground: #000000;
+    --sidebar-border: #eeeeee;
+    --sidebar-ring: #737373;
+
+    /* Exact card, logo tile, and screenshot shadows from the saved HTML. */
+    --elevation-card: 0 2px 10px 0 rgb(0 0 0 / 5%);
+    --elevation-icon: 0 5px 12px 0 rgb(0 0 0 / 10%);
+    --elevation-preview: -7px -5px 16px 0 rgb(0 0 0 / 3%),
+        0 17px 11px 0 rgb(0 0 0 / 3%);
+}
+
+/* Companion dark palette; the supplied reference only shows light mode. */
+.dark {
+    color-scheme: dark;
+
+    --background: #111111;
+    --foreground: #f9f9f9;
+    --card: #1a1a1a;
+    --card-foreground: #f9f9f9;
+    --popover: #1a1a1a;
+    --popover-foreground: #f9f9f9;
+    --primary: #f9f9f9;
+    --primary-foreground: #111111;
+    --secondary: #262626;
+    --secondary-foreground: #f9f9f9;
+    --muted: #262626;
+    --muted-foreground: #a3a3a3;
+    --subtle-foreground: #b3b3b3;
+    --accent: #303030;
+    --accent-foreground: #f9f9f9;
+    --destructive: oklch(0.704 0.191 22.216);
+    --destructive-foreground: #111111;
+    --border: #303030;
+    --input: #525252;
+    --outline: #525252;
+    --ring: #a3a3a3;
+    --chart-1: #f9f9f9;
+    --chart-2: #d4d4d4;
+    --chart-3: #a3a3a3;
+    --chart-4: #737373;
+    --chart-5: #525252;
+    --sidebar: #1a1a1a;
+    --sidebar-foreground: #f9f9f9;
+    --sidebar-primary: #f9f9f9;
+    --sidebar-primary-foreground: #111111;
+    --sidebar-accent: #303030;
+    --sidebar-accent-foreground: #f9f9f9;
+    --sidebar-border: #303030;
+    --sidebar-ring: #a3a3a3;
+
+    --elevation-card: 0 2px 10px 0 rgb(0 0 0 / 20%);
+    --elevation-icon: 0 5px 12px 0 rgb(0 0 0 / 30%);
+    --elevation-preview: -7px -5px 16px 0 rgb(0 0 0 / 12%),
+        0 17px 11px 0 rgb(0 0 0 / 12%);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        @apply font-sans;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-background text-foreground text-body;
+        min-height: 100svh;
+    }
+
+    ::selection {
+        background: var(--primary);
+        color: var(--primary-foreground);
+    }
+
+    :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 3px;
+    }
+}
+
+/*
+ * Opt-in reference recipes:
+ * Page:  portfolio-shell
+ * Intro: text-hero / text-lead text-subtle-foreground
+ * Card:  rounded-lg bg-card p-card shadow-card
+ * Copy:  text-title / text-body text-muted-foreground
+ * CTA:   rounded-pill border-outline (Button variant="outline" size="sm")
+ * Tabs:  rounded-pill bg-primary text-primary-foreground for the active item
+ * Image: rounded-lg border border-border shadow-preview
+ * Logo:  rounded-lg bg-card shadow-icon
+ *
+ * Use these tokens in component variants when composing the portfolio.
+ */
+@utility portfolio-shell {
+    width: min(calc(100% - 2.5rem), var(--container-portfolio));
+    margin-inline: auto;
+    padding-block: var(--spacing-page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @layer base {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    .profile-header { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
+    .profile-avatar[data-slot="avatar"] { width: 3.75rem; height: 3.75rem; box-shadow: var(--elevation-icon); }
+    .profile-introduction { display: flex; flex-direction: column; gap: .75rem; }
+    .profile-copy { max-width: 40rem; color: var(--subtle-foreground); font-size: 1.125rem; line-height: 1.65; }
+    .profile-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 2rem; row-gap: 1rem; }
+    .social-links { display: flex; align-items: center; gap: 1rem; }
+    .social-link { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 2.25rem; border-radius: .25rem; transition: opacity .15s; }
+    .social-link:hover { opacity: .6; }
+    .social-link svg { width: 1.125rem; height: 1.125rem; }
+    .portfolio-nav { display: flex; align-items: center; gap: .5rem; margin-top: 4rem; margin-bottom: 2rem; }
+    .work-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; scroll-margin-top: 2rem; }
+    .work-grid article { min-width: 0; }
+    .project-thumbnail { position: relative; aspect-ratio: 1.6; margin: 1rem 1rem 0; overflow: hidden; border: 1px solid var(--border); border-radius: .375rem; background: var(--muted); }
+    .project-image { object-fit: cover; object-position: top left; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: .625rem 1rem; margin-top: .625rem; }
+    .stack-item { display: inline-flex; align-items: center; gap: .375rem; color: var(--muted-foreground); font-size: .75rem; line-height: 1.5; white-space: nowrap; }
+    .stack-logo { width: .875rem; height: .875rem; flex-shrink: 0; color: var(--primary); }
+    .project-stack .stack-logo { width: 1rem; height: 1rem; }
+    .portfolio-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; color: var(--muted-foreground); font-size: .75rem; }
+    .stack-list { display: flex; flex-direction: column; gap: 1.25rem; padding-block: .75rem; }
+    .stack-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .stack-list li > span:last-child { color: var(--muted-foreground); font-size: .75rem; }
+    .stack-section { display: flex; flex-direction: column; gap: 1.5rem; scroll-margin-top: 2rem; }
+    .stack-introduction { display: flex; flex-direction: column; gap: .5rem; }
+    .stack-introduction > p { max-width: 38rem; color: var(--subtle-foreground); }
+    .stack-tabs[data-slot="tabs"] { gap: 1.5rem; }
+    .stack-panel { display: flex; flex-direction: column; gap: 1.5rem; }
+    .stack-panel[hidden] { display: none; }
+    .stack-category-description { max-width: 40rem; color: var(--subtle-foreground); }
+    .skills-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+    .skills-grid > li { min-width: 0; }
+    .skill-header[data-slot="card-header"] { display: flex; align-items: center; gap: 1rem; padding-top: 1.5rem; }
+    .skill-logo-tile { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--elevation-icon); }
+    .skill-logo { width: 1.5rem; height: 1.5rem; object-fit: contain; }
+    .skill-introduction { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+    .skill-meter[data-slot="card-content"] { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .stack-rating-note { color: var(--muted-foreground); font-size: .75rem; }
+    .stack-tile-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1rem; }
+    .stack-tile-grid > li { min-width: 0; }
+    .stack-tile-logo { width: 2rem; height: 2rem; object-fit: contain; }
+    @media (max-width: 767px) {
+        .stack-tile-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width: 479px) {
+        .stack-tile-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    .dialog-copy, .case-study { color: var(--subtle-foreground); line-height: 1.7; }
+    .case-study { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .case-study section { display: flex; flex-direction: column; gap: .375rem; }
+    .case-study h3 { color: var(--foreground); font-weight: 500; }
+    .case-image { position: relative; width: 100%; aspect-ratio: 1.6; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); }
+    .skip-link { position: fixed; top: 1rem; left: 1rem; transform: translateY(-200%); padding: .75rem 1rem; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); }
+    .skip-link:focus { transform: translateY(0); }
+    @media (max-width: 639px) {
+        .work-grid { grid-template-columns: minmax(0,1fr); }
+        .skills-grid { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+        .profile-copy { font-size: 1rem; }
+        .profile-header { gap: 1.5rem; }
+        .portfolio-nav { margin-top: 3rem; gap: .25rem; }
+        .profile-actions { column-gap: 1.5rem; row-gap: 1rem; }
+    }
+}
