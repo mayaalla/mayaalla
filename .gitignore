@@ -1,0 +1,23 @@
+# Dependencies
+/node_modules
+/Refrences
+/.agents
+/.codex
+
+# Next.js
+/.next/
+/out/
+
+# Build output
+/build
+
+# Environment files
+.env*
+!.env.example
+
+# Tooling
+*.tsbuildinfo
+next-env.d.ts
+
+# System files
+.DS_Store
