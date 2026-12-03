@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { Download } from "lucide-react";
 import { FiGithub, FiLinkedin, FiPhone } from "react-icons/fi";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { ShinyButton } from "@/components/ui/shiny-button";
 import { profile } from "@/lib/portfolio";
 
 const socialIcons = { github: FiGithub, linkedin: FiLinkedin };
@@ -28,23 +27,12 @@ export function ProfileHeader({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
           <a href={`tel:${profile.phone}`} aria-label="Call me" title="Call me" className="social-link"><FiPhone aria-hidden="true" /></a>
         </div>
         {profile.resumeUrl ? (
-          <a href={profile.resumeUrl} download className={buttonVariants({ variant: "resume", className: "portfolio-resume-shiny" })}><span className="portfolio-resume-shiny-content"><Download data-icon="inline-start" aria-hidden="true" />Download my resume</span></a>
+          <ShinyButton href={profile.resumeUrl} download><Download data-icon="inline-start" aria-hidden="true" />Download my resume</ShinyButton>
         ) : (
-          <Button variant="resume" className="portfolio-resume-shiny" aria-disabled="true" title="Resume link will be added soon"><span className="portfolio-resume-shiny-content"><Download data-icon="inline-start" aria-hidden="true" />Download my resume</span></Button>
+          <ShinyButton aria-disabled="true" title="Resume link will be added soon"><Download data-icon="inline-start" aria-hidden="true" />Download my resume</ShinyButton>
         )}
       </div>
     </header>
-  );
-}
-
-export function PortfolioNav({ active }: { active: "work" | "stack" | "about" | "contact" }) {
-  return (
-    <nav className="portfolio-nav" aria-label="Main navigation">
-      <Link href={active === "work" ? "#work" : "/#work"} aria-current={active === "work" ? "page" : undefined} className={buttonVariants({ variant: active === "work" ? "nav-active" : "nav" })}>Work</Link>
-      <Link href="/stack" aria-current={active === "stack" ? "page" : undefined} className={buttonVariants({ variant: active === "stack" ? "nav-active" : "nav" })}>Stack</Link>
-      <Link href="/about" aria-current={active === "about" ? "page" : undefined} className={buttonVariants({ variant: active === "about" ? "nav-active" : "nav" })}>About</Link>
-      <Link href="/contact" aria-current={active === "contact" ? "page" : undefined} className={buttonVariants({ variant: active === "contact" ? "nav-active" : "nav" })}>Contact</Link>
-    </nav>
   );
 }
 
