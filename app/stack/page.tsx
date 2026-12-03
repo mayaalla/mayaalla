@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ProfileHeader, PortfolioNav, PortfolioFooter } from "@/components/portfolio-frame";
+import { PortfolioFooter } from "@/components/portfolio-frame";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { profile } from "@/lib/portfolio";
@@ -14,11 +14,7 @@ export const metadata: Metadata = {
 export default function StackPage() {
   return (
     <>
-      <a href="#stack" className="skip-link">Skip to stack</a>
-      <main className="portfolio-shell">
-        <ProfileHeader />
-        <PortfolioNav active="stack" />
-
+      <main id="main-content" tabIndex={-1}>
         <section id="stack" aria-labelledby="stack-heading" className="stack-section" tabIndex={-1}>
           <div className="stack-introduction">
             <h2 id="stack-heading" className="text-hero">My stack.</h2>
@@ -52,9 +48,8 @@ export default function StackPage() {
             ))}
           </Tabs>
         </section>
-
-        <PortfolioFooter />
       </main>
+      <PortfolioFooter />
     </>
   );
 }
