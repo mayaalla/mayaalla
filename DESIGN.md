@@ -4,7 +4,8 @@
 
 Source: `context/Basics — Minimal Personal Template for Framer.html` and the two
 supplied screenshots. Keep the small, left-aligned introduction, generous empty
-space, compact pill navigation, white surfaces, quiet shadows, and Outfit type.
+space, quiet typographic navigation, white surfaces, quiet shadows, and Outfit
+type.
 The work grid changes to two columns with the image above the content.
 
 ## Foundations
@@ -70,7 +71,8 @@ Website links open in a new tab with an accessible indication.
 
 [UPDATE] Stack now has its own `/stack` page, as requested. About, Contact, and
 case studies continue to open dialogs. Work and Stack reuse the same profile,
-navigation, and footer; the current page has the filled black navigation pill.
+navigation, and footer; the current page is marked by black text and an
+understated underline.
 
 ### Stack page direction
 
@@ -136,8 +138,9 @@ Never fabricate project outcomes, clients, metrics, contact details, or a résum
 
 ## Button spacing
 
-- Resume: 44px high, 20px horizontal padding, 8px icon gap.
-- Project actions: 40px high, 16px horizontal padding, 8px icon gap.
-- Project action gap: 12px; space above actions: 24px.
+- Resume: fluid 46–50px high, 18–24px horizontal padding, 8–10px icon gap.
+- Project actions: fluid 44–48px high, 16–20px horizontal padding, 8–10px icon gap.
+- Project actions stack at full width below 480px; the form action also fills its row.
+- Project action gap: fluid 10–14px; space above actions: fluid 16–24px.
 - Social group to resume: 32px on desktop, 24px on mobile; 16px between wrapped rows.
 - Button and link variants resolve to the same size; default icon padding must not override these values.
