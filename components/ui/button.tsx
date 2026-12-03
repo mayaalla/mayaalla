@@ -27,8 +27,10 @@ const buttonStyles = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        portfolio: "h-10 gap-2 px-4 [&_svg:not([class*='size-'])]:size-3.5",
-        resume: "h-11 gap-2 px-5 text-sm [&_svg:not([class*='size-'])]:size-4",
+        portfolio:
+          "h-auto min-h-[clamp(2.75rem,calc(2.65rem+0.5vw),3rem)] gap-[clamp(0.5rem,calc(0.45rem+0.2vw),0.625rem)] px-[clamp(1rem,calc(0.875rem+0.6vw),1.25rem)] py-2 text-[clamp(0.8125rem,calc(0.78rem+0.16vw),0.875rem)] [&_svg:not([class*='size-'])]:size-[clamp(0.875rem,calc(0.82rem+0.18vw),1rem)]",
+        resume:
+          "h-auto min-h-[clamp(2.875rem,calc(2.75rem+0.5vw),3.125rem)] gap-[clamp(0.5rem,calc(0.45rem+0.2vw),0.625rem)] px-[clamp(1.125rem,calc(1rem+0.75vw),1.5rem)] py-2 text-[clamp(0.875rem,calc(0.84rem+0.2vw),0.9375rem)] [&_svg:not([class*='size-'])]:size-[clamp(0.875rem,calc(0.82rem+0.18vw),1rem)]",
         navigation: "h-8 px-3.5",
         default:
           "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",

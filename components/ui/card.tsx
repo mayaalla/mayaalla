@@ -13,7 +13,7 @@ function Card({
       data-size={size}
       data-variant={variant}
       className={cn(
-        "group/card flex h-full flex-col gap-0 overflow-hidden rounded-lg bg-card text-sm text-card-foreground shadow-card [--card-spacing:--spacing(6)] data-[size=sm]:[--card-spacing:--spacing(4)]",
+        "group/card flex h-full flex-col gap-0 overflow-hidden rounded-lg bg-card text-sm text-card-foreground shadow-card [--card-spacing:clamp(1rem,calc(0.75rem+1vw),1.5rem)] data-[size=sm]:[--card-spacing:--spacing(4)]",
         variant === "stack-tile" && "aspect-square items-center justify-center gap-3 p-4",
         className
       )}
@@ -86,7 +86,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "mt-auto flex flex-wrap items-center gap-3 px-(--card-spacing) pt-6 pb-(--card-spacing)",
+        "mt-auto flex flex-wrap items-center gap-[clamp(0.625rem,calc(0.5rem+0.4vw),0.875rem)] px-(--card-spacing) pt-[clamp(1rem,calc(0.75rem+1vw),1.5rem)] pb-(--card-spacing)",
         className
       )}
       {...props}
