@@ -1,16 +1,17 @@
-// Sample content. Replace this file with your own profile and projects.
 export const profile = {
-  name: "David Johnson",
-  introduction: "I'm a Frontend Developer & Digital Designer.",
-  note: "I build thoughtful things for the web. Usually with a cup of tea.",
+  name: "Maya Alla",
+  introduction: "I'm a Software Engineer and Full Stack Developer.",
+  note: "Based in Algiers, Algeria. I build applications from the interface to the API and database.",
   avatar: "/projects/avatar.png",
-  resumeUrl: "",
-  email: "hello@example.com",
-  phone: "+12025550123", // Fictional sample number; replace with your own.
-  about: "I'm David, a developer and designer who enjoys turning complex ideas into simple, useful experiences. I care about the details: clear interfaces, accessible interactions, and things that feel good to use.",
+  resumeUrl: "https://drive.google.com/file/d/1BBfUcpZ269RczkFzpPvnjBMHjLCDSm48/view?usp=sharing",
+  email: "mayaalla888@gmail.com",
+  phone: "+213 667 279 510",
+  phoneHref: "+213667279510",
+  location: "Algiers, Algeria",
+  about: "Software Engineer and Full Stack Developer, graduated with a Master’s in Software Engineering from USTHB in 2026.",
   socials: [
-    { name: "GitHub", url: "https://github.com/", icon: "github" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/", icon: "linkedin" },
+    { name: "GitHub", url: "https://github.com/mayaalla", icon: "github" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/maya-alla", icon: "linkedin" },
   ],
 } as const;
 
@@ -20,56 +21,47 @@ export const technologies = {
   typescript: { name: "TypeScript", category: "Language", icon: "typescript" },
   tailwind: { name: "Tailwind CSS", category: "Styling", icon: "tailwind" },
   framer: { name: "Framer", category: "Design & development", icon: "framer" },
+  nodejs: { name: "Node.js", category: "Backend", icon: "nodejs" },
+  express: { name: "Express.js", category: "Backend", icon: "express" },
+  postgres: { name: "PostgreSQL", category: "Database", icon: "postgres" },
+  drizzle: { name: "Drizzle", category: "Database", icon: "drizzle" },
+  socketio: { name: "Socket.IO", category: "Backend", icon: "socketio" },
+  prisma: { name: "Prisma", category: "Database", icon: "prisma" },
 } as const;
 export type Technology = keyof typeof technologies;
 
 export type Project = {
   name: string;
   image: string;
-  url: string;
+  imageFit?: "cover" | "contain";
+  liveUrl: string;
+  caseStudyUrl: string;
   stack: Technology[];
   overview: string;
   challenge: string;
   approach: string;
 };
 
-// Reference products are used as illustrative portfolio entries.
-// Case studies and stacks below are sample content, not authorship claims.
 export const projects: Project[] = [
   {
-    name: "FramerIt",
-    image: "/projects/framerit.png",
-    url: "https://framerit.com/",
-    stack: ["next", "typescript", "tailwind"],
-    overview: "A curated home for thoughtfully designed website templates, with a focus on helping people find the right starting point.",
-    challenge: "Make a growing collection easy to browse while letting the designs themselves take the lead.",
-    approach: "A quiet interface, generous previews, clear categories, and a consistent browsing experience across screen sizes.",
+    name: "E-commerce application",
+    image: "/projects/ecommerce-v2.png",
+    imageFit: "contain",
+    liveUrl: "https://maison-phi-six.vercel.app/",
+    caseStudyUrl: "https://github.com/mayaalla/E-commerce_website_using_PERN_stack",
+    stack: ["next", "nodejs", "express", "tailwind", "postgres", "drizzle"],
+    overview: "A full-stack online store with an administration dashboard and delivery-company API integrations for shipment tracking and management.",
+    challenge: "Build an online store with an administration dashboard and connected delivery workflows.",
+    approach: "Developed the interface with TypeScript and Next.js, the API with Node.js and Express, and the data layer with PostgreSQL; integrated delivery-company APIs for shipment tracking and management.",
   },
   {
-    name: "Framer",
-    image: "/projects/framer.png",
-    url: "https://www.framer.com/",
-    stack: ["react", "typescript", "framer"],
-    overview: "An expressive product website for a visual website builder, bringing the experience of the editor into the page.",
-    challenge: "Present a powerful creative tool in a way that feels approachable to someone seeing it for the first time.",
-    approach: "A direct headline, focused product imagery, and a simple path from exploration to trying the product.",
-  },
-  {
-    name: "Contra",
-    image: "/projects/contra.png",
-    url: "https://contra.com/",
-    stack: ["next", "react", "tailwind"],
-    overview: "A welcoming workspace for independent creatives to connect, share their work, and manage projects.",
-    challenge: "Bring several freelance workflows together without overwhelming the person using them.",
-    approach: "A clear content hierarchy, reusable interface patterns, and an emphasis on the next useful action.",
-  },
-  {
-    name: "Basics",
-    image: "/projects/basics.png",
-    url: "https://impartial-size-466015.framer.app/",
-    stack: ["framer", "react", "typescript"],
-    overview: "A minimal personal website that puts a person's work and interests at the center of the experience.",
-    challenge: "Give a small portfolio enough personality while keeping navigation and project discovery effortless.",
-    approach: "Restrained typography, a soft neutral palette, compact navigation, and carefully spaced project cards.",
+    name: "Hadra - Live chat app",
+    image: "/projects/live-chat.png",
+    liveUrl: "https://real-time-chat-app-xi-liart.vercel.app/login",
+    caseStudyUrl: "https://github.com/mayaalla/Real-Time-ChatApp",
+    stack: ["react", "nodejs", "express", "socketio", "postgres", "prisma"],
+    overview: "A real-time chat app for private and group conversations, with conversation search and message editing and deletion.",
+    challenge: "Deliver a responsive chat experience for private and group conversations.",
+    approach: "Built the interface with React and the server with Node.js and Express, using Socket.IO for real-time events and PostgreSQL managed with Prisma.",
   },
 ];
