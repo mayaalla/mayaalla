@@ -1,87 +1,117 @@
-// All entries are fictional samples. Replace them with your own background.
 export const about = {
-  introduction: "I like making things that feel simple, even when the problem behind them isn’t.",
-  story: "My route into development started with a small university project and a lot of curiosity. Since then, I’ve been learning by building: websites, little tools, and projects with people who care about the details.",
-  approach: "I enjoy the space where design meets code. A clear layout, a thoughtful interaction, and an accessible interface matter just as much to me as how everything works underneath.",
+  introduction: "I’m a Software Engineer and Full Stack Developer, graduated with a Master’s in Software Engineering from USTHB in 2026.",
+  story: "I build complete web applications, from user interfaces to APIs and databases, using TypeScript, React, Next.js, Node.js, Express, and PostgreSQL. I also build backend services with Python and FastAPI.",
+  approach: "My experience includes an intelligent personal-data mapping system developed at Djezzy, real-time messaging, and e-commerce. I’m rigorous, comfortable collaborating, and quick to adapt to new technologies.",
 };
 
 export type BackgroundEntry = {
   title: string;
   organization: string;
   period: string;
-  location: string;
+  location?: string;
   description: string;
 };
 
 export const experience: BackgroundEntry[] = [
   {
-    title: "Frontend developer",
-    organization: "Forma Studio",
-    period: "2025 — Present",
-    location: "Remote",
-    description: "Building responsive websites with React and Next.js. Working with designers to turn early ideas into accessible, reusable interfaces.",
+    title: "Software Engineering Intern (Final-year Project)",
+    organization: "Djezzy",
+    period: "Feb 2026 — Jun 2026",
+    description: "Designed and developed an end-to-end intelligent system to map and inventory personal data, supporting compliance with Algerian Law 18-07. Built backend services with Python and FastAPI, designed the PostgreSQL data layer, and exposed REST APIs for system integration while considering enterprise compliance, security, and quality requirements.",
   },
   {
-    title: "Web development intern",
-    organization: "Northlight Digital",
-    period: "Jun — Sep 2024",
-    location: "Algiers, Algeria",
-    description: "Helped build a small business dashboard, improved mobile layouts, and learned how to review and ship code as part of a team.",
+    title: "Programming Instructor",
+    organization: "Codway",
+    period: "Dec 2025 — Feb 2026",
+    description: "Led programming workshops for children, adapting technical concepts into age-appropriate lessons and guiding learners through problem-solving and practical projects.",
+  },
+  {
+    title: "Frontend Developer Intern",
+    organization: "Univer Delivery",
+    period: "Jun 2025 — Aug 2025",
+    description: "Developed responsive web interfaces with React and Tailwind CSS, integrated REST APIs, and worked with the UI/UX team to turn designs into functional interfaces.",
   },
 ];
 
 export const education: BackgroundEntry[] = [
   {
-    title: "Master’s in software engineering",
-    organization: "Example University of Technology",
+    title: "Master’s in Software Engineering — Graduated",
+    organization: "USTHB",
     period: "2024 — 2026",
-    location: "Algiers, Algeria",
-    description: "Focused on software architecture, web applications, and human–computer interaction. Exploring how good engineering supports better everyday experiences.",
+    location: "Algiers",
+    description: "Master’s degree in Software Engineering.",
   },
   {
-    title: "Bachelor’s in computer science",
-    organization: "Example University of Technology",
+    title: "Bachelor’s in Software Engineering",
+    organization: "USTHB",
     period: "2021 — 2024",
-    location: "Algiers, Algeria",
-    description: "Built a foundation in algorithms, databases, and software development. Discovered frontend development through student projects and coding clubs.",
+    location: "Algiers",
+    description: "Bachelor’s degree in Software Engineering.",
   },
 ];
 
 export const achievements = [
   {
-    id: "build-weekend",
-    title: "Build Weekend",
-    distinction: "1st place, student hackathon",
-    issuer: "Build Together Collective",
-    year: "2025",
+    id: "tech-for-connect",
+    title: "Tech For Connect Hackathon",
+    distinction: "Safar project",
+    issuer: "HUAWEI",
+    year: "2026",
     image: "/certificates/build-weekend.svg",
-    description: "Our team designed and built Campus Swap, a simple way for students to exchange books and supplies, during a 48-hour hackathon.",
+    description: "Worked on Safar, an intelligent wildfire-risk detection concept focused on protecting rural environments.",
   },
   {
-    id: "developer-club",
-    title: "Campus Developers Club",
-    distinction: "Community lead",
-    issuer: "Campus Developers Club",
-    year: "2024",
+    id: "pexxelis",
+    title: "Pexelis Hackathon",
+    distinction: "Staff and organizer",
+    issuer: "Open Mind Club",
+    year: "2026",
     image: "/certificates/developer-club.svg",
-    description: "Helped organize beginner-friendly workshops, weekly project sessions, and a student demo day. Supported members as they built their first websites.",
+    description: "Participated as a staff member and organizer.",
   },
   {
-    id: "interface-sprint",
-    title: "Interface Sprint",
-    distinction: "Best user experience",
-    issuer: "Open Canvas Community",
-    year: "2024",
+    id: "code-your-career",
+    title: "Code Your Career Hackathon",
+    distinction: "Winning team",
+    issuer: "Open Mind Club",
+    year: "2025",
     image: "/certificates/interface-sprint.svg",
-    description: "Created a mobile-first event registration experience with clear forms, keyboard navigation, and an accessible approach to validation.",
+    description: "Built DreamScout, a platform to help students find career opportunities.",
   },
   {
-    id: "open-source",
-    title: "Open Source Days",
-    distinction: "Contributor recognition",
-    issuer: "Local Source Collective",
-    year: "2023",
+    id: "ideathon",
+    title: "Ideathon",
+    distinction: "ZeroWaste+ project",
+    issuer: "Open Mind Club",
+    year: "2024",
     image: "/certificates/open-source.svg",
-    description: "Contributed documentation and interface improvements to a community project, and helped new contributors make their first pull requests.",
+    description: "Worked on ZeroWaste+, a project focused on sustainable smart agriculture.",
   },
 ] as const;
+
+export const hackathons: BackgroundEntry[] = [
+  {
+    title: "Tech For Connect Hackathon",
+    organization: "HUAWEI",
+    period: "2026",
+    description: "Worked on Safar, an intelligent wildfire-risk detection concept focused on protecting rural environments.",
+  },
+  {
+    title: "Pexelis Hackathon",
+    organization: "Open Mind Club",
+    period: "2026",
+    description: "Staff member and organizer.",
+  },
+  {
+    title: "Code Your Career Hackathon — Winning Team",
+    organization: "Open Mind Club",
+    period: "2025",
+    description: "Built DreamScout, a platform to help students find career opportunities.",
+  },
+  {
+    title: "Ideathon",
+    organization: "Open Mind Club",
+    period: "2024",
+    description: "Worked on ZeroWaste+, a project focused on sustainable smart agriculture.",
+  },
+];
