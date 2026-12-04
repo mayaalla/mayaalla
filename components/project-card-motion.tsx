@@ -49,14 +49,12 @@ export function ProjectCardMotion({ children, titleId }: ProjectCardMotionProps)
 
     const handlePointerEnter = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
-
       pointerActive = true;
       updateScale();
     };
 
     const handlePointerLeave = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
-
       pointerActive = false;
       updateScale();
     };
@@ -68,7 +66,6 @@ export function ProjectCardMotion({ children, titleId }: ProjectCardMotionProps)
 
     const handleFocusOut = (event: FocusEvent) => {
       if (event.relatedTarget instanceof Node && card.contains(event.relatedTarget)) return;
-
       focusActive = false;
       updateScale();
     };

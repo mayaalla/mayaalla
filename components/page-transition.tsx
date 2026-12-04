@@ -24,13 +24,12 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
       gsap.fromTo(
         content,
-        { autoAlpha: 0, y: 6 },
+        { y: 6 },
         {
-          autoAlpha: 1,
           y: 0,
           duration: 0.28,
           ease: "power2.out",
-          clearProps: "transform,opacity,visibility",
+          clearProps: "transform",
         },
       );
     },
