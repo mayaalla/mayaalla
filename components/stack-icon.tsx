@@ -1,4 +1,16 @@
-import { SiFramer, SiNextdotjs, SiReact, SiTailwindcss, SiTypescript } from "react-icons/si";
+import {
+  SiExpress,
+  SiFramer,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+  SiDrizzle,
+  SiSocketdotio,
+  SiPrisma,
+} from "react-icons/si";
 import { technologies, type Technology } from "@/lib/portfolio";
 
 const logos = {
@@ -7,6 +19,12 @@ const logos = {
   typescript: SiTypescript,
   tailwind: SiTailwindcss,
   framer: SiFramer,
+  nodejs: SiNodedotjs,
+  express: SiExpress,
+  postgres: SiPostgresql,
+  drizzle: SiDrizzle,
+  socketio: SiSocketdotio,
+  prisma: SiPrisma,
 };
 
 export function StackItem({ technology }: { technology: Technology }) {

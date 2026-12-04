@@ -3,7 +3,6 @@ export type StackSkill = {
   name: string;
   description: string;
   proficiency: number;
-  // Devicon's bundled SVGs are served locally; no external image requests.
   icon: string;
 };
 
@@ -14,8 +13,6 @@ export type StackCategory = {
   skills: StackSkill[];
 };
 
-// Editable example content, not verified personal proficiency ratings.
-// Replace the technologies and percentages with your own self-assessment.
 export const stackCategories: StackCategory[] = [
   {
     id: "frontend",
