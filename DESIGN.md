@@ -24,6 +24,16 @@ Black is the provisional brand color, matching the reference. The filled case
 study and résumé buttons use `primary`; website actions use an outlined variant.
 Change the semantic primary tokens in `app/globals.css` to change the brand.
 
+### Dark mode
+
+Keep the same restrained neutral palette and Outfit typography. The page uses
+`#111111`, surfaces use `#1a1a1a`, primary text uses `#f9f9f9`, supporting copy
+uses `#c4c4c4`, and muted labels use `#b3b3b3`. Borders use `#303030`.
+The primary résumé action inverts to a light surface with dark text; its existing
+shimmer remains subtle. The cursor follows the foreground token. The theme
+control sits beside the profile avatar, remembers the selected mode, and follows
+the system preference until the visitor makes a choice.
+
 - Typeface: Outfit, locally hosted, weights 400, 500, and 700.
 - Introduction: 24px / 1.3, medium; one `h1`.
 - Introduction copy: 18px / 1.65; muted.
