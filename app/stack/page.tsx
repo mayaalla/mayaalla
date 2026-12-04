@@ -8,7 +8,7 @@ import { stackCategories } from "@/lib/stack";
 
 export const metadata: Metadata = {
   title: `${profile.name} — Stack`,
-  description: "The technologies in my front end, back end, and Dev & Ops toolkit.",
+  description: "Programming languages, frontend and backend frameworks, databases, and tools I use.",
 };
 
 export default function StackPage() {
@@ -34,9 +34,11 @@ export default function StackPage() {
                   {category.skills.map((skill) => (
                     <li key={skill.id}>
                       <Card variant="stack-tile">
-                        <CardContent>
-                          <Image src={`/stack/${skill.icon.split("/").pop()}`} alt="" width={32} height={32} className="stack-tile-logo" />
-                        </CardContent>
+                        {skill.icon ? (
+                          <CardContent>
+                            <Image src={`/stack/${skill.icon}`} alt="" width={32} height={32} className="stack-tile-logo" />
+                          </CardContent>
+                        ) : null}
                         <CardHeader>
                           <CardTitle><h3>{skill.name}</h3></CardTitle>
                         </CardHeader>
