@@ -166,8 +166,8 @@
     --secondary: #262626;
     --secondary-foreground: #f9f9f9;
     --muted: #262626;
-    --muted-foreground: #a3a3a3;
-    --subtle-foreground: #b3b3b3;
+    --muted-foreground: #b3b3b3;
+    --subtle-foreground: #c4c4c4;
     --accent: #303030;
     --accent-foreground: #f9f9f9;
     --destructive: oklch(0.704 0.191 22.216);
@@ -260,6 +260,13 @@
     display: none;
 }
 
+.smooth-cursor path {
+    fill: var(--foreground);
+    stroke: var(--background);
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+}
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     body,
     body * {
@@ -278,206 +285,227 @@
         pointer-events: none;
         will-change: transform;
     }
-
-    .smooth-cursor path {
-        fill: white;
-        stroke: black;
-        stroke-linejoin: round;
-        stroke-width: 1.5;
-    }
 }
 
-/* Resume-only shine on the shared, responsive resume action size. */
-@property --portfolio-resume-angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: true;
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 360ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@property --portfolio-resume-angle-offset {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: true;
+html.theme-transitioning .theme-toggle-icon {
+    transition-property: opacity, transform;
 }
 
-@property --portfolio-resume-highlight-percent {
-    syntax: "<percentage>";
-    initial-value: 1%;
-    inherits: true;
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.portfolio-resume-shiny {
-    --portfolio-resume-background: var(--primary);
-    --portfolio-resume-shine: var(--primary-foreground);
-    --portfolio-resume-angle: 0deg;
-    --portfolio-resume-angle-offset: 0deg;
-    --portfolio-resume-highlight-percent: 1%;
-    --portfolio-resume-transition: 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
-
-    position: relative;
-    isolation: isolate;
-    display: inline-flex;
-    padding: 0;
-    overflow: visible;
-    border: 0;
-    border-radius: var(--radius-pill);
-    color: var(--portfolio-resume-shine);
-    background-color: transparent;
-    box-shadow: none;
-    transition: --portfolio-resume-angle-offset var(--portfolio-resume-transition),
-        --portfolio-resume-highlight-percent var(--portfolio-resume-transition);
+::view-transition-new(root) {
+    animation-name: theme-view-transition-in;
 }
 
-/* Keep this control dark with a light shine in both existing palettes. */
-.dark .portfolio-resume-shiny {
-    --portfolio-resume-background: var(--primary-foreground);
-    --portfolio-resume-shine: var(--primary);
+@keyframes theme-view-transition-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-.portfolio-resume-shiny-content {
-    position: relative;
-    isolation: isolate;
+.metallic-button-shell {
+    width: max-content;
+    height: clamp(2.875rem, calc(2.75rem + 0.5vw), 3.125rem);
+}
+
+.metallic-button-face {
+    position: absolute;
+    inset: 0.125rem;
+}
+
+.metallic-button-measure {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     min-height: clamp(2.625rem, calc(2.5rem + 0.5vw), 2.875rem);
     padding-inline: clamp(1.125rem, calc(1rem + 0.75vw), 1.5rem);
-    border: 1px solid transparent;
-    border-radius: var(--radius-pill);
-    overflow: hidden;
-    color: inherit;
-    background-color: var(--portfolio-resume-background);
-    z-index: 1;
+    font-size: clamp(0.875rem, calc(0.84rem + 0.2vw), 0.9375rem);
+    font-weight: 500;
+    line-height: 1.65;
+    white-space: nowrap;
+    visibility: hidden;
 }
 
-.portfolio-resume-shiny-content > span {
-    position: relative;
-    z-index: 2;
+.metallic-button-measure > svg,
+.metallic-button-label > svg {
+    width: clamp(0.875rem, calc(0.82rem + 0.18vw), 1rem);
+    height: clamp(0.875rem, calc(0.82rem + 0.18vw), 1rem);
+    flex: none;
+}
+
+.metallic-button-label {
     display: inline-flex;
     align-items: center;
-    gap: inherit;
+    gap: 0.5rem;
+    color: var(--metallic-button-sheen, #ffffff);
+    font-size: clamp(0.875rem, calc(0.84rem + 0.2vw), 0.9375rem);
+    font-weight: 500;
+    line-height: 1.65;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
     white-space: nowrap;
 }
 
-.dark .portfolio-resume-shiny-content {
-    box-shadow: inset 0 0 0 1px var(--outline);
+.metallic-button-canvas {
+    background: var(--metallic-button-base, #000000);
 }
 
-.portfolio-resume-shiny:focus-visible {
-    outline: none;
-    box-shadow: none;
+.metallic-button-control {
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    color: transparent;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
 }
 
-.portfolio-resume-shiny:focus-visible .portfolio-resume-shiny-content {
+.metallic-button-control:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
 }
 
-/* Unsupported gradients retain the solid token-colored button above. */
-@supports (background: conic-gradient(from 0deg, transparent, transparent)) and
-    (background: radial-gradient(circle, transparent, transparent)) and
-    (color: color-mix(in srgb, currentColor 20%, transparent)) {
-    .portfolio-resume-shiny {
-        animation: portfolio-resume-texture-rotate 3s linear infinite;
-    }
-
-    .portfolio-resume-shiny-content {
-        background-image:
-            radial-gradient(
-                circle at 2px 2px,
-                color-mix(in srgb, var(--portfolio-resume-shine) 22%, transparent) 0.5px,
-                transparent 0.75px
-            ),
-            linear-gradient(var(--portfolio-resume-background), var(--portfolio-resume-background)),
-            conic-gradient(
-                from calc(var(--portfolio-resume-angle) + var(--portfolio-resume-angle-offset)),
-                transparent 0%,
-                transparent calc(50% - var(--portfolio-resume-highlight-percent)),
-                var(--muted-foreground) 50%,
-                transparent calc(50% + var(--portfolio-resume-highlight-percent)),
-                transparent 100%
-            );
-        background-origin: padding-box, padding-box, border-box;
-        background-clip: padding-box, padding-box, border-box;
-    }
-
-    .portfolio-resume-shiny-content::before,
-    .portfolio-resume-shiny-content::after {
-        content: "";
-        position: absolute;
-        pointer-events: none;
-        border-radius: inherit;
-    }
-
-    .portfolio-resume-shiny-content::before {
-        z-index: 0;
-        inset: 0;
-        box-shadow: inset 0 -1rem 1.5rem color-mix(in srgb, var(--portfolio-resume-shine) 24%, transparent);
-        opacity: 0;
-        transition: opacity var(--portfolio-resume-transition);
-    }
-
-    .portfolio-resume-shiny-content::after {
-        z-index: 1;
-        top: 0;
-        left: 0;
-        width: 62%;
-        height: 100%;
-        background: linear-gradient(
-            90deg,
-            transparent,
-            color-mix(in srgb, var(--portfolio-resume-shine) 42%, transparent) 50%,
-            transparent
-        );
-        opacity: 0.2;
-        transform: translateX(-160%);
-        animation: portfolio-resume-shimmer-sweep 3s ease-in-out infinite;
-        transition: opacity var(--portfolio-resume-transition);
-    }
-
-    .portfolio-resume-shiny:is(:hover, :focus-visible) {
-        --portfolio-resume-highlight-percent: 4%;
-        --portfolio-resume-angle-offset: 12deg;
-    }
-
-    .portfolio-resume-shiny:is(:hover, :focus-visible) .portfolio-resume-shiny-content::before {
-        opacity: 0.25;
-    }
-
-    .portfolio-resume-shiny:is(:hover, :focus-visible) .portfolio-resume-shiny-content::after {
-        opacity: 0.46;
-    }
+.metallic-button-control:disabled {
+    cursor: not-allowed;
 }
 
-@keyframes portfolio-resume-texture-rotate {
-    to { --portfolio-resume-angle: 360deg; }
+.metallic-button-ripple {
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 255 255 / 40%) 0%, transparent 70%);
+    pointer-events: none;
+    animation: metallic-button-ripple 600ms ease-out;
 }
 
-@keyframes portfolio-resume-shimmer-sweep {
-    0%, 15% { transform: translateX(-160%); }
-    85%, 100% { transform: translateX(220%); }
+@keyframes metallic-button-ripple {
+    from { transform: translate(-50%, -50%) scale(0); opacity: 0.6; }
+    to { transform: translate(-50%, -50%) scale(4); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .portfolio-resume-shiny,
-    .portfolio-resume-shiny-content,
-    .portfolio-resume-shiny-content::before {
-        animation: none;
-        transition: none;
-    }
-
-    .portfolio-resume-shiny-content::after {
-        animation: none;
-        transition: none;
-    }
-
-    .portfolio-resume-shiny:active {
-        translate: none;
+    .metallic-button *,
+    .metallic-button *::before,
+    .metallic-button *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
 
+@property --welcome-reveal-radius {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@keyframes welcome-intro-fallback-reveal {
+    from { --welcome-reveal-radius: 0px; }
+    to { --welcome-reveal-radius: 200vmax; }
+}
+
+@keyframes welcome-intro-fallback-fade {
+    to { opacity: 0; }
+}
+
 @layer components {
+    .welcome-intro {
+        position: fixed;
+        z-index: 2000;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: var(--background);
+        color: var(--foreground);
+        --welcome-reveal-radius: 0px;
+        -webkit-mask-image: radial-gradient(circle at center, transparent var(--welcome-reveal-radius), #000 calc(var(--welcome-reveal-radius) + 1px));
+        mask-image: radial-gradient(circle at center, transparent var(--welcome-reveal-radius), #000 calc(var(--welcome-reveal-radius) + 1px));
+        visibility: hidden;
+        pointer-events: none;
+    }
+    html[data-welcome-intro="active"] .welcome-intro {
+        visibility: visible;
+        pointer-events: auto;
+        will-change: mask-image;
+    }
+    html[data-welcome-intro-fallback="active"] .welcome-intro {
+        animation: welcome-intro-fallback-reveal .55s cubic-bezier(.65, 0, .35, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html[data-welcome-intro-fallback="active"] .welcome-intro {
+            animation: welcome-intro-fallback-fade .2s ease-out forwards;
+        }
+    }
+    html[data-welcome-intro="active"] #smooth-wrapper {
+        pointer-events: none;
+    }
+    .welcome-intro-word {
+        margin: 0;
+        font-size: clamp(4rem, 11vw, 9rem);
+        font-weight: 500;
+        line-height: .95;
+        letter-spacing: -.035em;
+        text-align: center;
+    }
+    .welcome-intro-skip {
+        position: absolute;
+        inset-inline-end: clamp(1.25rem, 4vw, 3rem);
+        inset-block-end: clamp(1.25rem, 4vw, 3rem);
+        padding: .5rem;
+        border: 0;
+        background: transparent;
+        color: var(--subtle-foreground);
+        font: inherit;
+        font-size: .875rem;
+        cursor: pointer;
+    }
+    .welcome-intro-skip:hover { color: var(--foreground); }
     .profile-header { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
+    .profile-identity { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .theme-toggle { order: 2; }
+    .profile-avatar { order: 1; }
+    .theme-toggle {
+        position: relative;
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        color: var(--foreground);
+        background: var(--card);
+        cursor: pointer;
+        transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .theme-toggle:hover { background: var(--accent); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+    .theme-toggle-icon {
+        position: absolute;
+        width: 1.125rem;
+        height: 1.125rem;
+        transition: opacity 360ms cubic-bezier(.2,.7,.2,1), transform 360ms cubic-bezier(.2,.7,.2,1);
+    }
+    .theme-toggle-sun { opacity: 1; transform: rotate(0) scale(1); }
+    .theme-toggle-moon { opacity: 0; transform: rotate(-90deg) scale(.6); }
+    .dark .theme-toggle-sun { opacity: 0; transform: rotate(90deg) scale(.6); }
+    .dark .theme-toggle-moon { opacity: 1; transform: rotate(0) scale(1); }
     .profile-avatar[data-slot="avatar"] { box-shadow: var(--elevation-icon); }
     .profile-introduction { display: flex; flex-direction: column; gap: .75rem; }
     .profile-copy { max-width: 40rem; color: var(--subtle-foreground); font-size: 1.125rem; line-height: 1.65; }
@@ -495,7 +523,8 @@
     }
     .logo-cloud-items { display: flex; align-items: center; width: max-content; margin: 0; padding: 0; list-style: none; }
     .logo-cloud-item { display: flex; flex: none; align-items: center; color: var(--muted-foreground); }
-    .logo-cloud-image { display: block; width: auto; height: 2rem; pointer-events: none; user-select: none; }
+    .logo-cloud-image { display: block; width: auto; height: 3rem; pointer-events: none; user-select: none; }
+    .dark .logo-cloud-image:is([alt="Next.js"], [alt="Prisma"]) { filter: brightness(0) invert(1); }
     .infinite-slider { overflow: hidden; }
     .logo-cloud .infinite-slider {
         -webkit-mask-image: linear-gradient(to right, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%);
@@ -537,12 +566,38 @@
         pointer-events: none;
         visibility: hidden;
     }
+    .route-loading {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-height: 12rem;
+        padding-block: .25rem;
+    }
+    .route-loading-label { color: var(--muted-foreground); font-size: .875rem; }
+    .route-loading-skeleton { display: flex; flex-direction: column; gap: .75rem; }
+    .route-loading-line {
+        display: block;
+        height: .75rem;
+        border-radius: .25rem;
+        background: var(--secondary);
+        animation: route-loading-pulse 1.4s ease-in-out infinite;
+    }
+    .route-loading-line-heading { width: min(12rem, 55%); height: 1.5rem; }
+    .route-loading-line-copy { width: min(30rem, 90%); }
+    .route-loading-line-short { width: min(18rem, 70%); }
+    @keyframes route-loading-pulse {
+        50% { opacity: .5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .route-loading-line { animation: none; }
+    }
     .work-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; scroll-margin-top: 2rem; }
     .work-grid article { min-width: 0; }
     .project-visit-arrow { transform-box: fill-box; transform-origin: center; transition: transform 220ms cubic-bezier(.16,1,.3,1); }
     .project-visit-link:is(:hover, :focus-visible) .project-visit-arrow { transform: rotate(45deg); }
     .project-thumbnail { position: relative; aspect-ratio: 1.6; overflow: hidden; background: var(--muted); }
     .project-image { object-fit: cover; object-position: top left; }
+    .project-image-contain { object-fit: contain; }
     .project-stack { display: flex; flex-wrap: wrap; gap: .625rem 1rem; margin-top: .625rem; }
     .stack-item { display: inline-flex; align-items: center; gap: .375rem; color: var(--muted-foreground); font-size: .75rem; line-height: 1.5; white-space: nowrap; }
     .stack-logo { width: .875rem; height: .875rem; flex-shrink: 0; color: var(--primary); }
@@ -654,6 +709,10 @@
     }
 }
 
+.work-grid [data-slot="card"] {
+    box-shadow: none;
+}
+
 .work-grid [data-slot="card-footer"] {
     column-gap: .5rem;
 }
@@ -672,7 +731,7 @@
 }
 
 @media (min-width: 640px) {
-    .logo-cloud-image { height: 1.5rem; }
+    .logo-cloud-image { height: 2.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
