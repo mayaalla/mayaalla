@@ -20,7 +20,7 @@ export default function ContactPage() {
           <h2 id="contact-title" className="text-hero">Get in touch.</h2>
           <p>For a project, an opportunity, or just a hello.</p>
           <a href={`mailto:${profile.email}`} className="contact-email-link"><Mail aria-hidden="true" />{profile.email}<ArrowUpRight aria-hidden="true" /></a>
-          <a href={`tel:${profile.phone}`} className="contact-phone-link"><Phone aria-hidden="true" />{profile.phone}</a>
+          <a href={`tel:${profile.phoneHref}`} className="contact-phone-link"><Phone aria-hidden="true" />{profile.phone}</a>
         </div>
 
         <ContactForm email={profile.email} />
