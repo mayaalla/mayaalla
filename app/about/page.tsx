@@ -7,7 +7,7 @@ import { profile } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: `${profile.name} — About`,
-  description: "A little about me, my experience, education, and the things I’ve been part of.",
+  description: `${profile.about} Explore my experience, education, languages, and hackathon projects.`,
 };
 
 function BackgroundList({ entries }: { entries: BackgroundEntry[] }) {
@@ -18,7 +18,10 @@ function BackgroundList({ entries }: { entries: BackgroundEntry[] }) {
           <p className="about-period">{entry.period}</p>
           <div className="about-entry-content">
             <h3>{entry.title}</h3>
-            <p className="about-organization">{entry.organization} <span>{entry.location}</span></p>
+            <p className="about-organization">
+              {entry.organization}
+              {entry.location ? <span>{entry.location}</span> : null}
+            </p>
             <p className="about-entry-description">{entry.description}</p>
           </div>
         </li>
@@ -38,7 +41,7 @@ export default function AboutPage() {
             <p>{about.story}</p>
             <p>{about.approach}</p>
           </div>
-          <p className="about-sample-note">A sample story for now. Real details coming soon.</p>
+          <p className="about-sample-note">Arabic: native. French: good professional proficiency. English: intermediate.</p>
         </section>
 
         <section className="about-section" aria-labelledby="experience-title">
@@ -53,15 +56,15 @@ export default function AboutPage() {
 
         <section className="about-section" aria-labelledby="achievements-title">
           <div className="about-section-intro">
-            <h2 id="achievements-title" className="text-hero">Along the way.</h2>
-            <p>Hackathons, communities, and a few things I’m proud to have been part of.</p>
+            <h2 id="achievements-title" className="text-hero">Hackathons &amp; competitions.</h2>
+            <p>Hackathons, communities, and projects I&apos;ve been part of.</p>
           </div>
           <div className="about-achievements">
             {achievements.map((achievement) => (
               <article key={achievement.id} aria-labelledby={`${achievement.id}-title`}>
                 <Card>
                   <div className="certificate-preview">
-                    <Image src={achievement.image} alt={`Sample ${achievement.title} certificate, ${achievement.year}`} width={960} height={640} sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 839px) calc((100vw - 64px) / 2), 388px" />
+                    <Image src={achievement.image} alt={`${achievement.title} certificate`} width={960} height={640} sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 839px) calc((100vw - 64px) / 2), 388px" />
                   </div>
                   <CardHeader>
                     <CardDescription>{achievement.distinction}</CardDescription>
@@ -69,9 +72,10 @@ export default function AboutPage() {
                   </CardHeader>
                   <CardContent className="pt-2 pb-6">
                     <p className="about-certificate-meta">
-                      {achievement.issuer !== achievement.title ? <span>{achievement.issuer}</span> : null}
+                      <span>{achievement.issuer}</span>
                       <span>{achievement.year}</span>
                     </p>
+                    <p className="about-entry-description">{achievement.description}</p>
                   </CardContent>
                 </Card>
               </article>
