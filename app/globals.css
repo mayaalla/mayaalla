@@ -663,6 +663,9 @@ html.theme-transitioning .theme-toggle-icon {
     .certificate-preview { overflow: hidden; background: var(--secondary); aspect-ratio: 1.5; }
     .certificate-preview img { width: 100%; height: 100%; object-fit: contain; }
     .about-certificate-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; color: var(--subtle-foreground); }
+    .about-certificate-link { display: inline-flex; align-self: flex-start; margin-top: .75rem; min-height: 2.75rem; align-items: center; text-decoration: underline; text-underline-offset: .25em; }
+    .about-certificate-link:hover { color: var(--foreground); }
+    .about-certificate-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
     .certificate-detail { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
     .certificate-detail img { width: 100%; height: auto; border-radius: var(--radius); }
     .certificate-detail p { color: var(--subtle-foreground); font-size: 1rem; line-height: 1.65; }

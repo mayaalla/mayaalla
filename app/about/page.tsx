@@ -73,9 +73,18 @@ export default function AboutPage() {
                   <CardContent className="pt-2 pb-6">
                     <p className="about-certificate-meta">
                       <span>{achievement.issuer}</span>
-                      <span>{achievement.year}</span>
+                      <span>{achievement.date}</span>
                     </p>
                     <p className="about-entry-description">{achievement.description}</p>
+                    <a
+                      className="about-certificate-link"
+                      href={achievement.certificateUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View certificate
+                      <span className="sr-only"> for {achievement.title} (opens in a new tab)</span>
+                    </a>
                   </CardContent>
                 </Card>
               </article>
