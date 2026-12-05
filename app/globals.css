@@ -621,6 +621,8 @@ html.theme-transitioning .theme-toggle-icon {
     .stack-tile-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1rem; }
     .stack-tile-grid > li { min-width: 0; }
     .stack-tile-logo { width: 2rem; height: 2rem; object-fit: contain; }
+    .stack-tile-logo-monochrome { filter: brightness(0); }
+    .dark .stack-tile-logo-monochrome { filter: brightness(0) invert(1); }
     .contact-page { display: flex; flex-direction: column; gap: 2rem; scroll-margin-top: 2rem; }
     .contact-introduction { display: flex; flex-direction: column; gap: .75rem; }
     .contact-introduction > p { max-width: 34rem; font-size: 1rem; line-height: 1.65; color: var(--subtle-foreground); }

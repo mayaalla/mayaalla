@@ -6,6 +6,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { profile } from "@/lib/portfolio";
 import { stackCategories } from "@/lib/stack";
 
+const monochromeIconIds = new Set(["github", "express", "socketio", "fastapi"]);
+
 export const metadata: Metadata = {
   title: `${profile.name} — Stack`,
   description: "Programming languages, frontend and backend frameworks, databases, and tools I use.",
@@ -36,7 +38,13 @@ export default function StackPage() {
                       <Card variant="stack-tile">
                         {skill.icon ? (
                           <CardContent>
-                            <Image src={`/stack/${skill.icon}`} alt="" width={32} height={32} className="stack-tile-logo" />
+                            <Image
+                              src={`/stack/${skill.icon}`}
+                              alt=""
+                              width={32}
+                              height={32}
+                              className={`stack-tile-logo${monochromeIconIds.has(skill.id) ? " stack-tile-logo-monochrome" : ""}`}
+                            />
                           </CardContent>
                         ) : null}
                         <CardHeader>
