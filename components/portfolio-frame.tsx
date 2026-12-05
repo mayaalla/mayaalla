@@ -50,7 +50,8 @@ export function ProfileHeader({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
           label="Download my resume"
           icon={<Download aria-hidden="true" />}
           href={profile.resumeUrl || undefined}
-          download={profile.resumeUrl ? true : undefined}
+          target={profile.resumeUrl ? "_blank" : undefined}
+          rel={profile.resumeUrl ? "noopener noreferrer" : undefined}
           disabled={!profile.resumeUrl}
           title={profile.resumeUrl ? undefined : "Resume link will be added soon"}
         />

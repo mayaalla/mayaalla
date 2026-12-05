@@ -637,6 +637,8 @@ interface MetallicButtonProps {
   onClick?: () => void;
   href?: string;
   download?: boolean | string;
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
   disabled?: boolean;
   title?: string;
   viewMode?: "text" | "icon";
@@ -661,6 +663,8 @@ export function MetallicButton({
   onClick,
   href,
   download,
+  target,
+  rel,
   disabled = false,
   title,
   viewMode = "text",
@@ -831,6 +835,16 @@ export function MetallicButton({
     if (!reducedMotion) mount.current?.setSpeed(idleSpeed);
   };
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement | HTMLAnchorElement>) => {
+    setIsPressed(true);
+    if (e.pointerType === "touch") handlePointerEnter();
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLButtonElement | HTMLAnchorElement>) => {
+    setIsPressed(false);
+    if (e.pointerType === "touch") handlePointerLeave();
+  };
+
   const handleClick = (
     e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>,
   ) => {
@@ -923,11 +937,14 @@ export function MetallicButton({
               ref={linkRef}
               href={href}
               download={download}
+              target={target}
+              rel={rel}
               onClick={handleClick}
               onPointerEnter={handlePointerEnter}
               onPointerLeave={handlePointerLeave}
-              onPointerDown={() => setIsPressed(true)}
-              onPointerUp={() => setIsPressed(false)}
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerLeave}
               aria-label={label}
               title={title}
               className="metallic-button-control absolute inset-0 z-40 translate-z-6.25 transform-3d"
@@ -947,8 +964,9 @@ export function MetallicButton({
               onClick={handleClick}
               onPointerEnter={handlePointerEnter}
               onPointerLeave={handlePointerLeave}
-              onPointerDown={() => setIsPressed(true)}
-              onPointerUp={() => setIsPressed(false)}
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerLeave}
               aria-label={label}
               aria-disabled={disabled || undefined}
               disabled={disabled}
