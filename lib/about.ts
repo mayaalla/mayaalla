@@ -91,6 +91,16 @@ export const achievements = [
     certificateUrl: "/certificates/ideathon.pdf",
     description: "Recognized for participation in the Ideathon hosted by Open Minds Club.",
   },
+  {
+    id: "intership",
+    title: "Frontend Developer Internship",
+    distinction: "Internship",
+    issuer: "Univer Delivery",
+    date: "June 2025 — August 2025",
+    image: "/certificates/univer-delivery-internship.jpg",
+    certificateUrl: "/certificates/univer-delivery-internship.jpg",
+    description: "Completed a Frontend Developer Internship at Univer Delivery, gaining practical experience in web development.",
+  }
 ] as const;
 
 export const hackathons: BackgroundEntry[] = [
