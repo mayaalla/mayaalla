@@ -7,9 +7,9 @@
 
 ## 🚀 What I do
 
-I build full stack web applications with React, Next.js, Node.js and Python, backed by PostgreSQL. I also like real-time features and clean API design.
+I build full stack web applications with React, Next.js, Node.js and FastAPI, backed by PostgreSQL. I also like real-time features and clean API design.
 
-## 🛠️ What I know
+## 🛠️ What I work with
 
 <p align="center">
   <img src="assets/icons/react-svgrepo-com%20(1).svg" width="48" height="48" alt="React" title="React" />&nbsp;
