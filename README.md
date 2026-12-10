@@ -39,4 +39,5 @@ I build full stack web applications with React, Next.js, Node.js and Python, bac
 
 ## 📫 Contact
 
-<a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+- 📧 Email: mayaalla888@gmail.com
+- 🔗 LinkedIn: [linkedin.com/in/YOUR-LINKEDIN-USERNAME](https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME)
