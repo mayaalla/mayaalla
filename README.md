@@ -1,15 +1,12 @@
-<h1 align="center">Hi, I'm Maya Alla 👋</h1>
+<h1 align="center">Hi, I'm Maya</h1>
 
-<p align="center">
-  <b>Junior Full Stack Developer</b> based in Algiers, Algeria 🇩🇿<br/>
-  Software Engineering graduate (USTHB) who loves building web apps from database to UI.
-</p>
+<p align="center">Junior full stack developer from Algiers.</p>
 
-## 🚀 What I do
+I just finished my Master's in Software Engineering at USTHB. I like building the whole thing, from the database up to whatever the user clicks on.
 
-I build full stack web applications with React, Next.js, Node.js and FastAPI, backed by PostgreSQL. I also like real-time features and clean API design.
+My last project was at Djezzy, where I worked on a system that maps personal data across a company's databases so it can comply with Algeria's law 18-07. Before that I taught programming at Codway and did a front-end internship at Univer Delivery.
 
-## 🛠️ What I work with
+## What I work with
 
 <p align="center">
   <img src="assets/icons/react-svgrepo-com%20(1).svg" width="48" height="48" alt="React" title="React" />&nbsp;
@@ -30,14 +27,14 @@ I build full stack web applications with React, Next.js, Node.js and FastAPI, ba
   <img src="assets/icons/git-svgrepo-com.svg" width="48" height="48" alt="Git" title="Git" />
 </p>
 
-## 📦 What I've built
+## Things I've built
 
-- **E-commerce platform** with an admin dashboard and delivery tracking (Next.js, Node.js, PostgreSQL)
-- **Real-time chat app** with group chats, read receipts and online presence (React, Socket.IO, Redis)
-- **LexiData**, a personal-data mapping tool built with FastAPI and PostgreSQL
-- **DreamScout**, a job-search platform for students, winner of the Code Your Career hackathon 🏆
+- An e-commerce site with an admin dashboard that tracks shipments through delivery company APIs (Next.js, Node.js, PostgreSQL)
+- A real-time chat app with group chats, read receipts, and message resync after you reconnect (React, Socket.IO, Redis)
+- LexiData, my graduation project tool for finding personal data across databases (FastAPI, PostgreSQL)
+- DreamScout, a job board for students. My team won the Code Your Career hackathon with it
 
-## 📫 Contact
+## Reach me
 
-- 📧 Email: mayaalla888@gmail.com
-- 🔗 LinkedIn: [linkedin.com/in/YOUR-LINKEDIN-USERNAME](https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME)
+Email: mayaalla888@gmail.com<br/>
+LinkedIn: [linkedin.com/in/YOUR-LINKEDIN-USERNAME](https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME)
